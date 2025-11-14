@@ -1,0 +1,9 @@
+@layer utilities {
+  .card {
+    @apply bg-white shadow-md rounded-xl p-6;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 to-purple-500;
+  }
+}
