@@ -1,7 +1,7 @@
 <div class="w-64 bg-white shadow-md border-r min-h-screen fixed left-0 top-0">
 
-    <div class="p-6 border-b">
-        <h1 class="text-xl font-bold">Belas Artes</h1>
+    <div class="flex items-center p-0 border-b">
+        <img src="/logo_belasartes.png" width="180">
     </div>
 
     <nav class="p-4 space-y-2">
