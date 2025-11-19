@@ -25,6 +25,27 @@
             border: 1px solid #ccc;
             box-sizing: border-box;
             margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;   
+            z-index: 2;
+        }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: auto;
+            opacity: 0.01;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media print {
+            .page::before {
+                visibility: visible !important;
+            }
         }
 
         .header-grid {
@@ -96,18 +117,19 @@
         }
 
         .btns {
-            margin-top: 40px;
+            height: 40px;
+            margin-top: 50px;
             display: flex;
             gap: 20px;
         }
 
         button {
-            padding: 10px 18px;
+            padding: 10px 30px;
             background: #2d2d2d;
             color: white;
             border: none;
             cursor: pointer;
-            font-size: 10px;
+            font-size: 13px;
         }
 
         button:hover {
@@ -176,6 +198,8 @@
 <body>
 
 <div class="page" id="page1">
+    <img src="/logo.png" class="watermark">
+
 
     <div class="header-grid">
         <div class="header-left">
@@ -192,7 +216,6 @@
 
     <h2 class="section-title">MOP - MOVIMENTAÇÃO DE PESSOAL - REPOSIÇÃO</h2>
 
-    <!-- Dados do solicitante -->
     <h2 class="section-title">Dados do Solicitante</h2>
     <div class="box">
         <div class="row">
@@ -229,7 +252,6 @@
         </div>
     </div>
 
-    <!-- Dados da movimentação -->
     <h2 class="section-title">Dados da Movimentação</h2>
     <div class="box">
 
@@ -269,21 +291,18 @@
 
     </div>
 
-    <!-- Justificativa -->
     <h2 class="section-title">Justificativa da Contratação</h2>
     <div class="box">
         <textarea class="required"></textarea>
         <small class="error-msg"></small>
     </div>
 
-    <!-- Atribuições -->
     <h2 class="section-title">Atribuições do Novo Cargo</h2>
     <div class="box">
         <textarea class="required"></textarea>
         <small class="error-msg"></small>
     </div>
 
-    <!-- Requisitos -->
     <h2 class="section-title">Requisitos e conhecimentos técnicos</h2>
     <div class="box">
         <textarea class="required"></textarea>
@@ -293,6 +312,8 @@
 </div>
 
 <div class="page" id="page2">
+    <img src="/logo.png" class="watermark">
+
 
     <div class="header-grid">
         <div class="header-left">
@@ -356,19 +377,16 @@
 
 </div>
 
-<!-- BOTÕES -->
 <div class="btns">
     <button onclick="if(validarFormulario()) window.print()">🖨 Imprimir</button>
     <button onclick="if(validarFormulario()) baixarPDF()">⬇ Baixar PDF</button>
 </div>
 
-<!-- SCRIPTS -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
 
-    /** MÁSCARA DE DATA **/
     document.querySelectorAll(".data-input").forEach(input => {
         input.addEventListener("input", function () {
             let v = this.value.replace(/\D/g, "");
@@ -385,7 +403,6 @@
     });
 
 
-    /** VALIDAÇÃO COMPLETA **/
     function validarFormulario() {
         let valido = true;
 
@@ -393,7 +410,6 @@
         document.querySelectorAll(".error").forEach(e => e.classList.remove("error"));
         document.querySelectorAll(".radio-error").forEach(e => e.classList.remove("radio-error"));
 
-        // CAMPOS DE TEXTO
         document.querySelectorAll(".required").forEach(field => {
             if (field.value.trim() === "") {
                 field.classList.add("error");
@@ -402,7 +418,6 @@
             }
         });
 
-        // RADIO GROUPS
         document.querySelectorAll(".required-radio").forEach(group => {
             let name = group.getAttribute("data-name");
             let checked = document.querySelector(`input[name='${name}']:checked`);
@@ -414,7 +429,6 @@
             }
         });
 
-        // DATA
         const dataField = document.querySelector(".date-field");
         const regexData = /^\d{2}\/\d{2}\/\d{4}$/;
 
@@ -428,7 +442,6 @@
     }
 
 
-    /** DOWNLOAD DO PDF **/
     async function baixarPDF() {
         const { jsPDF } = window.jspdf;
 
