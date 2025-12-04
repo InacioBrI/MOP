@@ -5,13 +5,17 @@
     </div>
 
     <nav class="p-4 space-y-2">
+        {{-- HOME --}}
         <a href="{{ route('home') }}"
-           class="block px-4 py-2 rounded-lg hover:bg-gray-200">
+           class="block px-4 py-2 rounded-lg hover:bg-gray-200
+                  {{ request()->routeIs('home') ? 'bg-gray-100 font-semibold' : '' }}">
             Home
         </a>
 
+        {{-- MOP --}}
         <a href="{{ route('mop') }}"
-           class="block px-4 py-2 rounded-lg hover:bg-gray-200">
+           class="block px-4 py-2 rounded-lg hover:bg-gray-200
+                  {{ request()->routeIs('mop') ? 'bg-gray-100 font-semibold' : '' }}">
             MOP – Movimentação
         </a>
 

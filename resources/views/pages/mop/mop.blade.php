@@ -162,6 +162,10 @@
             font-size: 10px;
         }
 
+        .DrPaulo p  {
+            font-size: 12px;
+        }
+
         .signature-box {
             width: 100%;
             height: 55px;
